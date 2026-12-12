@@ -24,6 +24,30 @@
           "value": "本题询问重复使用同一个和式构成的乘积是否达到预期的底数使用次数，并询问再乘任意底数幂后的确切次数。"
         }
       },
+      "review": {
+        "boundary_cases": "Base one belongs to the first assertion and is credited to Selfridge on page ten. Bases divisible by three and exponent zero for the tripled base are excluded. The extra exponent may be zero, in which case the extra factor is omitted.",
+        "correspondence": {
+          "conclusion": "The first claimed least count is three times the tripled-base exponent. The second adds the exponent of the extra base power. The target is the conjunction in the affirmative direction, so a disproof proves its negation.",
+          "correspondence": "The zero-height pair is a single base leaf. The successor recurrence retains all shorter expressions and joins any two earlier expressions by addition or multiplication. IsLeast expresses both attainment and the lower bound over all finite heights.",
+          "definitions": "Page two defines base complexity as the least number of copies of the base in an expression formed using only addition, multiplication and grouping. The reachability recurrence encodes each expression by its natural value and leaf count.",
+          "hypotheses": "Both claims use a positive natural base that is not divisible by three and an exponent of at least one. The second claim also requires the base to exceed one and allows every nonnegative exponent of the extra base factor.",
+          "reviewer": "site-review-siVUmtFYjBQvbwk6_YDj9iWoaYPnVSDpShUy-fi7VCM",
+          "scope": "The freeze covers both assertions in Question Two, part two. Corollary One on page four yields their written disproof by specialization. Question Three on page ten asks for eventual stability from an existentially chosen position in an orbit.",
+          "source_statement": "Pengcheng Zhang, The 2-complexity of even positive integers, arXiv version one, Section Four, page ten, Question Two, part two. It asks whether both universally quantified exact counts for powers of the tripled base hold."
+        },
+        "dependencies": "The target uses Mathlib, natural recursion, sets and the usual least-element predicate. The paper definition is used on its positive-multiple domain. Corollary One supplies external disproof evidence and is not assumed by the target.",
+        "domains": "The base, exponents, expression values and leaf counts are natural numbers. The two expression values are positive multiples of the base under the outer hypotheses and the positive tripled-base exponent.",
+        "evidence": {
+          "audit_sha256": "1bf08eff4cd66f8742572fbe8743cd13a9d29294bef6ab51dfff1bf1cc0bebe0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7931a1c76a6536a449438d655305404530d21a84bc4fd56a336714ebf29985f4"
+        },
+        "nonvacuity": "The eligible bases include one and eight, and the allowed tripled-base exponents include one and two. The sum of three base leaves, multiplication of copies of that sum and the optional extra base factors give finite expressions at every allowed input.",
+        "preparer": "site-publication-b5594d8e723fe7992d834525fea858656b17ec89",
+        "reviewer": "site-review-siVUmtFYjBQvbwk6_YDj9iWoaYPnVSDpShUy-fi7VCM",
+        "source_sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b",
+        "target_digest": "0ea385fe8342e6c7976f6243a57571f569de845b6559921a2c969fdc925c76d3"
+      },
       "source": {
         "authors": [
           "Pengcheng Zhang"
@@ -34,7 +58,7 @@
         "revision": "b5594d8e723fe7992d834525fea858656b17ec89",
         "sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ea385fe8342e6c7976f6243a57571f569de845b6559921a2c969fdc925c76d3"
     }
   }
