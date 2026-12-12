@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height zero represents the single base leaf. A natural count of zero cannot be reached, since the recurrence starts at one and adds positive counts at every binary node.",
+      "clause": "base-complexity",
+      "conclusion": "IsLeast asserts that the prescribed count occurs at some finite height and is at most every attainable count. This matches the minimum in the paper definition.",
+      "definitions": "A leaf has value the base and count one. Joining two earlier expressions adds or multiplies their values and adds their counts. Retaining prior pairs permits different child heights.",
+      "dependencies": "The definition uses only the natural recursion and the least-element predicate from Mathlib. Every reachable pair comes from an expression, and every finite expression is reachable by its height.",
+      "hypotheses": "The source defines complexity for positive multiples of a positive base. Both values passed to the target’s predicate satisfy these conditions by positivity and the factor of the base in the positive tripled-base power.",
+      "nonvacuity": "Each positive multiple of a positive base is the value of a finite sum of sufficiently many copies of that base. This makes the set of attainable counts nonempty on the source domain.",
+      "quantifiers": "The definition ranges over finite expressions at every height and compares the candidate leaf count with all leaf counts attainable at the specified value.",
+      "scope_and_credit": "This is Pengcheng Zhang’s definition on page two of the fixed preprint. The page-three convention for the value one at bases greater than one lies outside the values queried in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is included and exponent zero is excluded. Base one is included, and Zhang explicitly attributes that case to Selfridge’s result.",
+      "clause": "tripled-base-power",
+      "conclusion": "The first conjunct asserts that three times the exponent is the least attainable leaf count. It is the affirmative first equality of the original question.",
+      "definitions": "The expression value is the power of the tripled base, and the exact complexity is the least attainable count of base leaves for that value.",
+      "dependencies": "This conjunct relies on the local expression reachability and least-count predicate. Corollary One yields counterevidence for base eight and exponent two, without entering the statement as an assumption.",
+      "hypotheses": "Lean assumes that the base is positive and that three does not divide it. This conjunct allows base one, as the source explicitly does.",
+      "nonvacuity": "For every allowed base and exponent, a product of the prescribed number of copies of the three-leaf sum attains the stated input using three leaves per factor.",
+      "quantifiers": "For every natural base subject to the two outer implications, the first conjunct quantifies over every natural exponent of at least one.",
+      "scope_and_credit": "This is Zhang’s first assertion in Question Two, part two, on page ten. The factor three and the exact count distinguish it from the adjacent doubled-base question and the stability question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra exponent zero recovers the first formula at every eligible base above one. The tripled-base exponent begins at one, and base one is outside this conjunct.",
+      "clause": "tripled-base-power-times-base-power",
+      "conclusion": "The second conjunct asks for the exact least count at each specified input and extra exponent, with no selection of a starting position along the orbit.",
+      "definitions": "The input multiplies the specified power of the base by the specified power of the tripled base. The candidate leaf count adds the extra exponent to three times the tripled-base exponent.",
+      "dependencies": "The same finite expression semantics supplies the least-count predicate. Corollary One at base eight yields the written contradiction even when the extra exponent is zero.",
+      "hypotheses": "The outer implications impose positivity and nondivisibility by three in this conjunct too. The inner implication adds the source condition that the base exceeds one.",
+      "nonvacuity": "The tripled-base factors are products of three-leaf sums. Multiplying by the extra copies of the base gives an expression for each further input, with the extra factors omitted when their exponent is zero.",
+      "quantifiers": "For every eligible base greater than one, the second conjunct quantifies over every natural extra exponent and every natural tripled-base exponent of at least one.",
+      "scope_and_credit": "This is Zhang’s second assertion in Question Two, part two. The base-two instance is the first equality of Conjecture Two. The registered proof of Question Three establishes an existential shift with linear growth from its own starting complexity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7931a1c76a6536a449438d655305404530d21a84bc4fd56a336714ebf29985f4",
+  "repository": "lean4human/L4H-20261212-015812-E1E0-ComplexityOfPowersOfTheTripledBase",
+  "reviewer_operation": "site-review-siVUmtFYjBQvbwk6_YDj9iWoaYPnVSDpShUy-fi7VCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF defines base complexity on page two and states both formulas together in Question Two, part two, on page ten. The manuscript and target retain the shared positivity and nondivisibility hypotheses, both positive tripled-base exponent ranges, the second assertion’s strict lower bound on the base and its nonnegative extra exponent. The conjunction encodes precisely the affirmative answer to both assertions, with least counts expressed by membership and minimality. Corollary One on page four gives a counterexample at base eight and tripled-base exponent two, with the extra exponent zero in the second assertion. The neighboring doubled-base question and the eventual-stability question have separate source locations and different assertions.",
+  "source_digest": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b",
+  "target_id": "proposition"
+}

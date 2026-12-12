@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive multiple $n$ of a positive integer $\\ell$, let $\\lVert n\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication and parentheses.",
+      "id": "base-complexity",
+      "lean_fragment": "  let reachable (l height : ℕ) : Set (ℕ × ℕ) :=\n    Nat.rec (motive := fun _ => Set (ℕ × ℕ))\n      {p | p = (l, 1)}\n      (fun _ previous =>\n        {p | p ∈ previous ∨\n          ∃ a ∈ previous, ∃ b ∈ previous,\n            p = (a.1 + b.1, a.2 + b.2) ∨ p = (a.1 * b.1, a.2 + b.2)})\n      height\n  let hasComplexity (l n k : ℕ) : Prop :=\n    IsLeast {leaves : ℕ | ∃ height : ℕ, (n, leaves) ∈ reachable l height} k\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $\\ell$ with $3\\nmid\\ell$, is each of the following assertions true?\n\n1. For every integer $r\\ge 1$,\n   $$\\lVert(3\\ell)^r\\rVert_\\ell=3r.$$",
+      "id": "tripled-base-power",
+      "lean_fragment": "  ∀ l : ℕ, 0 < l → ¬ (3 ∣ l) →\n    (∀ r : ℕ, 1 ≤ r → hasComplexity l ((3 * l) ^ r) (3 * r)) ∧\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $\\ell>1$, then for every pair of integers $m\\ge 0$ and $r\\ge 1$,\n   $$\\lVert\\ell^m(3\\ell)^r\\rVert_\\ell=m+3r.$$",
+      "id": "tripled-base-power-times-base-power",
+      "lean_fragment": "    (1 < l → ∀ m r : ℕ, 1 ≤ r →\n      hasComplexity l (l ^ m * (3 * l) ^ r) (m + 3 * r))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b5594d8e723fe7992d834525fea858656b17ec89",
+  "reading": {
+    "en": {
+      "contribution": "The target records both of Zhang’s equalities as one proposition. It counts the leaves of finite expressions made from the base by addition and multiplication and requires each stated count to be the least attainable one.",
+      "credit": "Pengcheng Zhang posed both assertions and proved Corollary One. Specializing that corollary to base eight and exponent two gives a counterexample to both assertions. Zhang credits Selfridge for the first assertion at base one.",
+      "motivation": "Multiplying copies of the sum of three copies of the base gives a natural candidate for the minimum expression size. Zhang asks whether that count stays exact for every permitted base and exponent and after multiplication by powers of the base.",
+      "statement": "For a positive multiple $n$ of a positive integer $\\ell$, let $\\lVert n\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication and parentheses.\n\nFor every positive integer $\\ell$ with $3\\nmid\\ell$, is each of the following assertions true?\n\n1. For every integer $r\\ge 1$,\n   $$\\lVert(3\\ell)^r\\rVert_\\ell=3r.$$\n2. If $\\ell>1$, then for every pair of integers $m\\ge 0$ and $r\\ge 1$,\n   $$\\lVert\\ell^m(3\\ell)^r\\rVert_\\ell=m+3r.$$",
+      "title": "Zhang’s base complexity question for powers of the tripled base"
+    },
+    "zh": {
+      "contribution": "形式化把张鹏程提出的两条等式合成一个命题。有限表达式的叶子只取底数，内部运算只用加法和乘法。命题要求所给叶数可以达到，且在所有达到同一数值的表达式中最小。",
+      "credit": "张鹏程提出两条断言，并证明了推论一。将推论用于底数八和指数二，即得到同时否证两条断言的反例。底数为一时的第一条断言由原文归功于 Selfridge。",
+      "motivation": "把三个底数相加所得的和反复相乘，会给出一个自然的表达式长度候选值。张鹏程询问，这个次数是否对所有允许的底数和指数都是最小的，以及再乘底数的幂后能否得到相应的精确次数。",
+      "statement": "设 $\\ell$ 为正整数，$n$ 为 $\\ell$ 的正整数倍。记 $\\lVert n\\rVert_\\ell$ 为只用加法、乘法和括号表示 $n$ 时所需的 $\\ell$ 的最少个数。\n\n对每个满足 $3\\nmid\\ell$ 的正整数 $\\ell$，以下两条断言是否都成立？\n\n1. 对每个整数 $r\\ge 1$，\n   $$\\lVert(3\\ell)^r\\rVert_\\ell=3r.$$\n2. 若 $\\ell>1$，则对任意整数 $m\\ge 0$ 和 $r\\ge 1$，\n   $$\\lVert\\ell^m(3\\ell)^r\\rVert_\\ell=m+3r.$$",
+      "title": "张鹏程关于三倍底数之幂的复杂度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015812-E1E0-ComplexityOfPowersOfTheTripledBase",
+  "review_scope": {
+    "boundary_cases": "Base one belongs to the first assertion and is credited to Selfridge on page ten. Bases divisible by three and exponent zero for the tripled base are excluded. The extra exponent may be zero, in which case the extra factor is omitted.",
+    "correspondence": {
+      "conclusion": "The first claimed least count is three times the tripled-base exponent. The second adds the exponent of the extra base power. The target is the conjunction in the affirmative direction, so a disproof proves its negation.",
+      "correspondence": "The zero-height pair is a single base leaf. The successor recurrence retains all shorter expressions and joins any two earlier expressions by addition or multiplication. IsLeast expresses both attainment and the lower bound over all finite heights.",
+      "definitions": "Page two defines base complexity as the least number of copies of the base in an expression formed using only addition, multiplication and grouping. The reachability recurrence encodes each expression by its natural value and leaf count.",
+      "hypotheses": "Both claims use a positive natural base that is not divisible by three and an exponent of at least one. The second claim also requires the base to exceed one and allows every nonnegative exponent of the extra base factor.",
+      "reviewer": "site-review-siVUmtFYjBQvbwk6_YDj9iWoaYPnVSDpShUy-fi7VCM",
+      "scope": "The freeze covers both assertions in Question Two, part two. Corollary One on page four yields their written disproof by specialization. Question Three on page ten asks for eventual stability from an existentially chosen position in an orbit.",
+      "source_statement": "Pengcheng Zhang, The 2-complexity of even positive integers, arXiv version one, Section Four, page ten, Question Two, part two. It asks whether both universally quantified exact counts for powers of the tripled base hold."
+    },
+    "dependencies": "The target uses Mathlib, natural recursion, sets and the usual least-element predicate. The paper definition is used on its positive-multiple domain. Corollary One supplies external disproof evidence and is not assumed by the target.",
+    "domains": "The base, exponents, expression values and leaf counts are natural numbers. The two expression values are positive multiples of the base under the outer hypotheses and the positive tripled-base exponent.",
+    "nonvacuity": "The eligible bases include one and eight, and the allowed tripled-base exponents include one and two. The sum of three base leaves, multiplication of copies of that sum and the optional extra base factors give finite expressions at every allowed input.",
+    "preparer": "site-publication-b5594d8e723fe7992d834525fea858656b17ec89",
+    "reviewer": "site-review-siVUmtFYjBQvbwk6_YDj9iWoaYPnVSDpShUy-fi7VCM",
+    "source_sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b",
+    "target_digest": "0ea385fe8342e6c7976f6243a57571f569de845b6559921a2c969fdc925c76d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section Four, Further Questions, page ten, Question Two, part two.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang posed the two assertions and proved Corollary One. At base eight and exponent two, the square of the tripled base is the sum of the cube and the square of the base. The corollary gives complexity four, so this example refutes both assertions. At base one the paper credits Selfridge for the first assertion.\n张鹏程提出这两个断言，并证明了推论一。取底数八、指数二，三倍底数的平方是底数的立方与平方之和。推论一给出复杂度为四，从而否证两条断言。原文将底数为一时的第一条断言归于 Selfridge。",
+    "revision": "b5594d8e723fe7992d834525fea858656b17ec89",
+    "sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b"
+  },
+  "source_digest": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b",
+  "sources": {
+    "README.md": {
+      "sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let reachable (l height : ℕ) : Set (ℕ × ℕ) :=\n    Nat.rec (motive := fun _ => Set (ℕ × ℕ))\n      {p | p = (l, 1)}\n      (fun _ previous =>\n        {p | p ∈ previous ∨\n          ∃ a ∈ previous, ∃ b ∈ previous,\n            p = (a.1 + b.1, a.2 + b.2) ∨ p = (a.1 * b.1, a.2 + b.2)})\n      height\n  let hasComplexity (l n k : ℕ) : Prop :=\n    IsLeast {leaves : ℕ | ∃ height : ℕ, (n, leaves) ∈ reachable l height} k\n  ∀ l : ℕ, 0 < l → ¬ (3 ∣ l) →\n    (∀ r : ℕ, 1 ≤ r → hasComplexity l ((3 * l) ^ r) (3 * r)) ∧\n    (1 < l → ∀ m r : ℕ, 1 ≤ r →\n      hasComplexity l (l ^ m * (3 * l) ^ r) (m + 3 * r))\n",
+    "state": "preparing",
+    "target_digest": "0ea385fe8342e6c7976f6243a57571f569de845b6559921a2c969fdc925c76d3"
+  },
+  "target_id": "proposition"
+}
