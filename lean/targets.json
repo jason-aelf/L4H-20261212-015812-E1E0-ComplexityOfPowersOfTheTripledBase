@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015812-E1E0-ComplexityOfPowersOfTheTripledBase",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a positive multiple $n$ of a positive integer $\\ell$, let $\\lVert n\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication and parentheses.\n\nFor every positive integer $\\ell$ with $3\\nmid\\ell$, is each of the following assertions true?\n\n1. For every integer $r\\ge 1$,\n   $$\\lVert(3\\ell)^r\\rVert_\\ell=3r.$$\n2. If $\\ell>1$, then for every pair of integers $m\\ge 0$ and $r\\ge 1$,\n   $$\\lVert\\ell^m(3\\ell)^r\\rVert_\\ell=m+3r.$$",
+          "title": "Zhang’s base complexity question for powers of the tripled base",
+          "value": "The question asks whether repeated products of a three-term sum attain the expected number of copies of the base. It also asks for that count after multiplication by powers of the base."
+        },
+        "zh": {
+          "statement": "设 $\\ell$ 为正整数，$n$ 为 $\\ell$ 的正整数倍。记 $\\lVert n\\rVert_\\ell$ 为只用加法、乘法和括号表示 $n$ 时所需的 $\\ell$ 的最少个数。\n\n对每个满足 $3\\nmid\\ell$ 的正整数 $\\ell$，以下两条断言是否都成立？\n\n1. 对每个整数 $r\\ge 1$，\n   $$\\lVert(3\\ell)^r\\rVert_\\ell=3r.$$\n2. 若 $\\ell>1$，则对任意整数 $m\\ge 0$ 和 $r\\ge 1$，\n   $$\\lVert\\ell^m(3\\ell)^r\\rVert_\\ell=m+3r.$$",
+          "title": "张鹏程关于三倍底数之幂的复杂度问题",
+          "value": "本题询问重复使用同一个和式构成的乘积是否达到预期的底数使用次数，并询问再乘任意底数幂后的确切次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pengcheng Zhang"
+        ],
+        "locator": "Section Four, Further Questions, page ten, Question Two, part two.",
+        "path": "README.md",
+        "prior_credit": "Pengcheng Zhang posed the two assertions and proved Corollary One. At base eight and exponent two, the square of the tripled base is the sum of the cube and the square of the base. The corollary gives complexity four, so this example refutes both assertions. At base one the paper credits Selfridge for the first assertion.\n张鹏程提出这两个断言，并证明了推论一。取底数八、指数二，三倍底数的平方是底数的立方与平方之和。推论一给出复杂度为四，从而否证两条断言。原文将底数为一时的第一条断言归于 Selfridge。",
+        "revision": "b5594d8e723fe7992d834525fea858656b17ec89",
+        "sha256": "1d03b35d81ebf3a16f49901bb3e13b6babac0a72e32373fe9544b95ef2a85e3b"
+      },
+      "state": "preparing",
+      "target_digest": "0ea385fe8342e6c7976f6243a57571f569de845b6559921a2c969fdc925c76d3"
+    }
+  }
 }
